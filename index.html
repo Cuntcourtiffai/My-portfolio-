@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epeke Vuyisani | Web Designer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://res.cloudinary.com">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0b0b0b;
+  color: #fff;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 70px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  font-weight: 800;
+  color: #00ffcc;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 25px;
+  opacity: 0.7;
+  transition: 0.3s;
+  font-size: 0.9rem;
+}
+
+nav a:hover {
+  opacity: 1;
+}
+
+/* HERO (FIXED PROPERLY) */
+header {
+  min-height: calc(100vh - 70px);
+  margin-top: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+/* NAME */
+h1 {
+  font-size: 3.5rem;
+  font-weight: 300;
+  letter-spacing: -1px;
+}
+
+.highlight {
+  font-weight: 800;
+  color: #fff;
+  position: relative;
+}
+
+.highlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(0,255,204,0.15), transparent 70%);
+  z-index: -1;
+}
+
+p {
+  color: #aaa;
+  max-width: 600px;
+  margin: 20px auto;
+  font-size: 1rem;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 30px;
+  background: #fff;
+  color: #000;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+}
+
+/* SECTION */
+section {
+  padding: 100px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 40px;
+}
+
+/* PROJECT GRID */
+.projects {
+  display: grid;
+  gap: 40px;
+}
+
+/* CARD LINK */
+.project-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* CARD */
+.project {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0f0f0f;
+  border: 1px solid #1f1f1f;
+  transition: all 0.4s ease;
+}
+
+.project:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 70px rgba(0,0,0,0.7);
+  border-color: rgba(0,255,204,0.4);
+}
+
+/* IMAGE */
+.project-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-image img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.project:hover img {
+  transform: scale(1.08);
+}
+
+/* OVERLAY */
+.project-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+}
+
+/* CONTENT */
+.project-content {
+  padding: 25px;
+}
+
+.project h3 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.project p {
+  color: #aaa;
+  font-size: 0.95rem;
+}
+
+/* ARROW */
+.project-content::after {
+  content: "→";
+  float: right;
+  color: #00ffcc;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: 0.3s;
+}
+
+.project:hover .project-content::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* CONTACT */
+.contact {
+  text-align: center;
+}
+
+.contact a {
+  margin: 10px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 40px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Epeke <span>Vuyisani</span></div>
+  <div>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Epeke <span class="highlight">Vuyisani</span></h1>
+  <p>I design modern, high-converting websites for brands, creators, and businesses.</p>
+  <a href="#work" class="btn">View Work</a>
+</header>
+
+<section id="work">
+  <h2>Selected Work</h2>
+
+  <div class="projects">
+
+    <!-- PERFUME -->
+    <a href="perfume.html" class="project-link">
+      <div class="project">
+        <div class="project-image">
+          <img src="https://res.cloudinary.com/dhyzolr5m/image/upload/f_auto,q_auto,w_800/v1776959821/Screenshot_20260423_112104_mfw7ad.jpg" loading="lazy">
+        </div>
+        <div class="project-content">
+          <h3>Perfume Brand Website</h3>
+          <p>Luxury e-commerce experience designed for elegance and conversion.</p>
+        </div>
+      </div>
+    </a>
+
+    <!-- MODEL -->
+    <a href="model.html" class="project-link">
+      <div class="project">
+        <div class="project-image">
+          <img src="https://res.cloudinary.com/dhyzolr5m/image/upload/f_auto,q_auto,w_800/v1776959822/Screenshot_20260423_140516_com.gbox.android_edit_204298240917780_t8kpix.jpg" loading="lazy">
+        </div>
+        <div class="project-content">
+          <h3>Model Portfolio</h3>
+          <p>Minimal and visual-first portfolio built to highlight brand collaborations.</p>
+        </div>
+      </div>
+    </a>
+
+    <!-- BLOG -->
+    <a href="blog.html" class="project-link">
+      <div class="project">
+        <div class="project-image">
+          <img src="https://res.cloudinary.com/dhyzolr5m/image/upload/f_auto,q_auto,w_800/v1776959824/Screenshot_20260423_141354_com.gbox.android_edit_205799244214426_perr0t.jpg" loading="lazy">
+        </div>
+        <div class="project-content">
+          <h3>Blog Website</h3>
+          <p>Content-focused design optimized for readability and user engagement.</p>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Let’s Work Together</h2>
+  <p>Have a project in mind? Let’s build something great.</p>
+
+  <a href="mailto:epekevuyisani@gmail.com" class="btn">Email Me</a>
+  <a href="https://wa.me/2349044354460" class="btn">WhatsApp</a>
+</section>
+
+<footer>
+  <p>© 2026 Epeke Vuyisani</p>
+</footer>
+
+</body>
+</html>

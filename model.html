@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model Case Study</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:#0b0b0b;
+  color:#fff;
+}
+
+/* SECTION */
+section{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:120px 20px;
+  opacity:0;
+  transform:translateY(60px);
+  transition:1s ease;
+}
+section.show{opacity:1;transform:translateY(0);}
+
+/* TEXT */
+h1{font-size:3rem;text-align:center;}
+p{color:#aaa;max-width:700px;text-align:center;}
+
+.section-label{
+  font-size:0.85rem;
+  letter-spacing:2px;
+  color:#00ffcc;
+  margin-bottom:15px;
+  text-transform:uppercase;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  gap:20px;
+  max-width:1000px;
+  width:100%;
+}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+
+/* CARD */
+.card{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  background:#111;
+}
+.card img{
+  width:100%;
+  transition:0.6s ease;
+}
+.card:hover img{transform:scale(1.08);}
+
+/* LABEL */
+.label{
+  position:absolute;
+  bottom:15px;
+  left:15px;
+  font-size:0.75rem;
+  background:rgba(0,0,0,0.6);
+  padding:6px 10px;
+  border-radius:6px;
+}
+
+/* BACK */
+a{
+  margin-top:60px;
+  color:#00ffcc;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<section>
+  <h1>Model Portfolio</h1>
+  <p>Minimal editorial website built to showcase visuals, collaborations, and personal branding.</p>
+</section>
+
+<section>
+  <div class="section-label">Homepage Experience</div>
+  <div class="grid grid-2">
+    <div class="card"><img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959822/Screenshot_20260423_140516_com.gbox.android_edit_204298240917780_t8kpix.jpg"><div class="label">Hero Layout</div></div>
+    <div class="card"><img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959822/Screenshot_20260423_140516_com.gbox.android_edit_204351201000584_hbh7z6.jpg"><div class="label">Intro Section</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Brand Collaborations</div>
+  <div class="grid grid-2">
+    <div class="card"><img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959823/Screenshot_20260423_140539_com.gbox.android_edit_205634026031638_zlsush.jpg"><div class="label">Campaign Work</div></div>
+    <div class="card"><img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959823/Screenshot_20260423_140548_com.gbox.android_edit_205653400429552_jrk2vv.jpg"><div class="label">Brand Feature</div></div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:20px;">
+    <div class="card"><img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959824/Screenshot_20260423_140556_com.gbox.android_edit_205677868030069_gdx4tu.jpg"><div class="label">Editorial Shot</div></div>
+    <div class="card"><img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959824/Screenshot_20260423_140602_com.gbox.android_edit_205694898779025_dcijv3.jpg"><div class="label">Portfolio Layout</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">About & Contact</div>
+  <div class="grid grid-2">
+    <div class="card"><img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959824/Screenshot_20260423_140612_com.gbox.android_edit_205716164344647_nqutez.jpg"><div class="label">Bio Section</div></div>
+    <div class="card"><img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959824/Screenshot_20260423_140618_com.gbox.android_edit_205773518745680_sm83nx.jpg"><div class="label">Contact Area</div></div>
+  </div>
+
+  <a href="index.html">← Back to Portfolio</a>
+</section>
+
+<script>
+const sections=document.querySelectorAll("section");
+const obs=new IntersectionObserver(e=>{
+  e.forEach(el=>{
+    if(el.isIntersecting) el.target.classList.add("show");
+  });
+},{threshold:0.2});
+sections.forEach(s=>obs.observe(s));
+</script>
+
+</body>
+</html>

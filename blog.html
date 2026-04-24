@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog Case Study</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:#0b0b0b;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* SECTION */
+section{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:120px 20px;
+  opacity:0;
+  transform:translateY(60px);
+  transition:1s ease;
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* TITLE */
+h1{
+  font-size:3rem;
+  margin-bottom:10px;
+  text-align:center;
+}
+
+p{
+  color:#aaa;
+  max-width:700px;
+  text-align:center;
+}
+
+/* SECTION LABEL (IMPORTANT FIX) */
+.section-label{
+  font-size:0.85rem;
+  letter-spacing:2px;
+  color:#00ffcc;
+  margin-bottom:15px;
+  text-transform:uppercase;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  gap:20px;
+  width:100%;
+  max-width:1000px;
+}
+
+.grid-2{
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+}
+
+/* CARD */
+.card{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  background:#111;
+}
+
+.card img{
+  width:100%;
+  display:block;
+  transition:0.6s ease;
+}
+
+.card:hover img{
+  transform:scale(1.08);
+}
+
+/* IMAGE LABEL (IMPORTANT FIX) */
+.label{
+  position:absolute;
+  bottom:15px;
+  left:15px;
+  font-size:0.75rem;
+  background:rgba(0,0,0,0.6);
+  padding:6px 10px;
+  border-radius:6px;
+  backdrop-filter:blur(6px);
+}
+
+/* BACK */
+a{
+  margin-top:60px;
+  color:#00ffcc;
+  text-decoration:none;
+  font-size:0.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section>
+  <h1>Blog Website</h1>
+  <p>A structured content platform designed for readability, navigation, and long-form storytelling.</p>
+</section>
+
+<!-- HOMEPAGE -->
+<section>
+  <div class="section-label">Homepage Experience</div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959824/Screenshot_20260423_141354_com.gbox.android_edit_205799244214426_perr0t.jpg">
+      <div class="label">Landing Hero / First Impression</div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHIVE -->
+<section>
+  <div class="section-label">Archive System</div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959828/Screenshot_20260423_141427_com.gbox.android_edit_205869320806602_dq0yie.jpg">
+      <div class="label">Category Listing Page</div>
+    </div>
+
+    <div class="card">
+      <img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959829/Screenshot_20260423_141554_com.gbox.android_edit_205988050038876_fc9zvm.jpg">
+      <div class="label">Archive Grid Layout</div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG POSTS -->
+<section>
+  <div class="section-label">Blog Post Layout</div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959828/Screenshot_20260423_141659_com.gbox.android_edit_206022956680016_u0ukyq.jpg">
+      <div class="label">Article Reading View</div>
+    </div>
+
+    <div class="card">
+      <img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959828/Screenshot_20260423_141704_com.gbox.android_edit_206038113348764_qtdoxi.jpg">
+      <div class="label">Typography Focus Mode</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="section-label">About & Identity</div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959827/Screenshot_20260423_141513_com.gbox.android_edit_205932367424822_fffiyd.jpg">
+      <div class="label">About Page Layout</div>
+    </div>
+
+    <div class="card">
+      <img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959827/Screenshot_20260423_141517_com.gbox.android_edit_205949042210236_qmpo4p.jpg">
+      <div class="label">Contact / Footer System</div>
+    </div>
+  </div>
+
+  <a href="index.html">← Back to Portfolio</a>
+</section>
+
+<script>
+const sections=document.querySelectorAll("section");
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add("show");
+    }
+  });
+},{threshold:0.2});
+
+sections.forEach(s=>obs.observe(s));
+</script>
+
+</body>
+</html>

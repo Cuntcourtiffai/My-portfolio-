@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfume Case Study</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:#0b0b0b;
+  color:#fff;
+}
+
+/* SECTION */
+section{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:120px 20px;
+  opacity:0;
+  transform:translateY(60px);
+  transition:1s ease;
+}
+section.show{opacity:1;transform:translateY(0);}
+
+/* TEXT */
+h1{font-size:3rem;text-align:center;}
+p{color:#aaa;max-width:700px;text-align:center;}
+
+.section-label{
+  font-size:0.85rem;
+  letter-spacing:2px;
+  color:#00ffcc;
+  margin-bottom:15px;
+  text-transform:uppercase;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  gap:20px;
+  max-width:1000px;
+  width:100%;
+}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));}
+
+/* CARD */
+.card{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  background:#111;
+}
+.card img{
+  width:100%;
+  transition:0.6s ease;
+}
+.card:hover img{transform:scale(1.08);}
+
+/* LABEL */
+.label{
+  position:absolute;
+  bottom:15px;
+  left:15px;
+  font-size:0.75rem;
+  background:rgba(0,0,0,0.6);
+  padding:6px 10px;
+  border-radius:6px;
+}
+
+/* BACK */
+a{
+  margin-top:60px;
+  color:#00ffcc;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<section>
+  <h1>Perfume Brand</h1>
+  <p>Luxury e-commerce website focused on product storytelling, premium visuals, and conversion-driven layout.</p>
+</section>
+
+<section>
+  <div class="section-label">Homepage Design</div>
+  <div class="grid grid-3">
+    <div class="card"><img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959821/Screenshot_20260423_112104_mfw7ad.jpg"><div class="label">Hero Section</div></div>
+    <div class="card"><img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959820/Screenshot_20260422_131313_com.gbox.android_edit_192135968038906_rdvxwz.jpg"><div class="label">Product Highlight</div></div>
+    <div class="card"><img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959821/Screenshot_20260422_131326_com.gbox.android_edit_192189586616502_oeyv7d.jpg"><div class="label">Brand Story Section</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Product Gallery</div>
+  <div class="grid grid-2">
+    <div class="card"><img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959821/Screenshot_20260422_131343_com.gbox.android_edit_192255354622221_gmpkml.jpg"><div class="label">Gallery Grid</div></div>
+    <div class="card"><img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959823/Screenshot_20260422_131358_com.gbox.android_edit_192293440933674_vqv1y3.jpg"><div class="label">Product Display</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">About & Brand Identity</div>
+  <div class="grid grid-2">
+    <div class="card"><img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959822/Screenshot_20260422_131412_com.gbox.android_edit_192374394506578_hix5ep.jpg"><div class="label">Brand Story</div></div>
+    <div class="card"><img src="https://res.cloudinary.com/dhyzolr5m/image/upload/v1776959821/Screenshot_20260422_131423_com.gbox.android_edit_192445783358130_iehp3l.jpg"><div class="label">Contact Section</div></div>
+  </div>
+
+  <a href="index.html">← Back to Portfolio</a>
+</section>
+
+<script>
+const sections=document.querySelectorAll("section");
+const obs=new IntersectionObserver(e=>{
+  e.forEach(el=>{
+    if(el.isIntersecting) el.target.classList.add("show");
+  });
+},{threshold:0.2});
+sections.forEach(s=>obs.observe(s));
+</script>
+
+</body>
+</html>
